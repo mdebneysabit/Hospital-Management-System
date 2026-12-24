@@ -9,7 +9,7 @@ Each patient has a name, a contact number and a condition: 1 for emergency, 2 fo
 1. You enter the number of patients, then the details of each one. They are stored in a singly linked list that I wrote myself.
 2. The records go from the list into a queue, which prints them in the order they were entered.
 3. The queue is split into two stacks, `s1` for emergency patients and `s2` for normal patients. Both are printed.
-4. Pressing Enter serves the next patient. The emergency stack is emptied first.
+4. Pressing Enter serves the next patient. The emergency stack is emptied first, and the program ends after the last patient.
 
 The queue and stacks come from the C++ standard library. The three print functions are recursive.
 
@@ -39,7 +39,6 @@ The code includes `conio.h` and calls `getch()`, so it builds on Windows with Mi
 
 ## Known problems
 
-- After the last patient is served, the program keeps calling itself and crashes.
 - Names can't contain spaces.
 - A condition other than 1 or 2 is accepted, and that patient is never served.
 - Nothing is saved to a file, and the list nodes are never freed.

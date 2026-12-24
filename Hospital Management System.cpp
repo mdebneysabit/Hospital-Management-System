@@ -156,11 +156,17 @@ public:
             cout << "Condition: " << temp->priority << endl;
             cout << endl;
             i++;
+            if (s1.empty() && s2.empty())
+            {
+                cout << "All patients have been served" << endl;
+                return;
+            }
             cout << "Press enter to provide service to the next patient" << endl;
             getch();
         }
 
-        if (s1.empty())
+        // Emergency patients are done, so move the normal patients over and serve them
+        if (!s2.empty())
         {
             while (!s2.empty())
             {
@@ -170,7 +176,6 @@ public:
             }
             stackReplacePrint();
         }
-        stackReplacePrint();
     }
 };
 
